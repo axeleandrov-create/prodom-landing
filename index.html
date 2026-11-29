@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПРО ДОМ — каркасные дома под ключ в Московской области</title>
+  <link rel="icon" href="assets/prodom-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0f2ef;
+      --surface: #f6f7f4;
+      --surface-2: #ffffff;
+      --text: #171a17;
+      --muted: #5f675f;
+      --line: rgba(23, 26, 23, 0.12);
+      --accent: #3f6b55;
+      --accent-strong: #2f5241;
+      --wood: #8a7355;
+      --ink: #121412;
+      --ok: #3f6b55;
+      --radius: 4px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Onest, "Segoe UI", sans-serif;
+      background:
+        linear-gradient(180deg, #f5f6f3 0%, var(--bg) 40%, #e7ebe5 100%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 0;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, .project-price, .stat strong, .proof-num {
+      font-family: Unbounded, Onest, sans-serif;
+    }
+    h3, .feature strong, .step-num {
+      font-family: Onest, sans-serif;
+    }
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .hero-brand-title {
+      display: grid;
+      width: max-content;
+      margin: 0 0 10px;
+      font-family: Unbounded, Onest, sans-serif;
+      font-weight: 700;
+      line-height: 0.88;
+    }
+    .hero-brand-title__pro {
+      display: block;
+      color: #111;
+      font-size: clamp(3.4rem, 7.2vw, 5.6rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 0.9;
+    }
+    .hero-brand-title__dom {
+      display: block;
+      color: var(--accent);
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 0.9;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #faf7f2;
+    }
+    .btn-primary:hover { background: var(--accent-strong); }
+    .btn-secondary {
+      background: transparent;
+      border-color: rgba(28, 25, 21, 0.2);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      border-color: var(--wood);
+      color: var(--wood);
+    }
+
+    .hero {
+      padding: 28px 0 24px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-card,
+    .form-card,
+    .block,
+    .project,
+    .feature,
+    .step,
+    .faq-item,
+    .proof-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .hero-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 36px;
+      background: #e4e8e2;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-bg__slide {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0;
+      z-index: 0;
+      transform: scale(1.08);
+      clip-path: inset(0 100% 0 0);
+      filter: saturate(0.95) contrast(1.02) brightness(1.02);
+      transition:
+        opacity 0.9s ease,
+        clip-path 1.1s cubic-bezier(0.65, 0.05, 0.36, 1),
+        transform 6.5s ease;
+    }
+    .hero-bg__slide.is-active {
+      opacity: 1;
+      z-index: 1;
+      clip-path: inset(0 0 0 0);
+      transform: scale(1);
+    }
+    .hero-bg[data-dir="right"] .hero-bg__slide {
+      clip-path: inset(0 0 0 100%);
+    }
+    .hero-bg[data-dir="right"] .hero-bg__slide.is-active {
+      clip-path: inset(0 0 0 0);
+    }
+    .hero-bg[data-dir="up"] .hero-bg__slide {
+      clip-path: inset(100% 0 0 0);
+    }
+    .hero-bg[data-dir="up"] .hero-bg__slide.is-active {
+      clip-path: inset(0 0 0 0);
+    }
+    .hero-bg__veil {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(240,242,239,0.22) 0%, rgba(240,242,239,0.55) 40%, rgba(240,242,239,0.92) 100%),
+        linear-gradient(90deg, rgba(240,242,239,0.78) 0%, rgba(240,242,239,0.25) 55%, transparent 75%);
+      z-index: 2;
+    }
+    .hero-card > *:not(.hero-bg) {
+      position: relative;
+      z-index: 4;
+    }
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroIn 0.7s ease forwards;
+    }
+    .hero-reveal:nth-child(2) { animation-delay: 0.08s; }
+    .hero-reveal:nth-child(3) { animation-delay: 0.16s; }
+    .hero-reveal:nth-child(4) { animation-delay: 0.24s; }
+    .hero-reveal:nth-child(5) { animation-delay: 0.32s; }
+    .hero-reveal:nth-child(6) { animation-delay: 0.4s; }
+    @keyframes heroIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 16ch;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .lead {
+      margin: 0 0 22px;
+      max-width: 48ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+    .lead + .stats {
+      margin-top: 8px;
+    }
+    .form-alt {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      padding: 16px 14px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(4px);
+    }
+    .stat strong,
+    .stat span { display: block; }
+    .stat strong {
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .stat span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .form-card { padding: 30px; }
+    .form-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+    .form-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font: inherit;
+      color: var(--text);
+      outline: none;
+    }
+    .field textarea { min-height: 96px; resize: vertical; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .field select option { background: #fff; }
+    .form-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .form-success {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: rgba(31, 107, 69, 0.08);
+      border: 1px solid rgba(31, 107, 69, 0.22);
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    section {
+      padding: 52px 0;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .feature { padding: 24px; background: var(--surface); }
+    .feature strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .proof {
+      padding-top: 12px;
+    }
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .proof-card {
+      padding: 28px 22px;
+      background: var(--surface-2);
+    }
+    .proof-num {
+      display: block;
+      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    .proof-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .project {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .project .project-body { flex: 1; }
+    .project-media {
+      position: relative;
+      flex: 0 0 auto;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      min-height: 260px;
+      background: #d8ddd4;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .project-media .slides { position: absolute; inset: 0; }
+    .project-media .slides img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+    .project-media .slides img.is-active { opacity: 1; }
+    .gallery-nav {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .project-media:hover .gallery-nav { opacity: 1; }
+    .gallery-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(28,25,21,0.12);
+      background: rgba(255,255,255,0.92);
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .gallery-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .gallery-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: rgba(255,255,255,0.45);
+    }
+    .gallery-dots span.is-active { background: var(--accent); }
+    .gallery-count {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 8px;
+      border-radius: 3px;
+      background: rgba(15,18,16,0.7);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .project-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .project-body h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .project-price {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 1.28rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      padding: 5px 9px;
+      border-radius: 3px;
+      background: rgba(154, 115, 72, 0.08);
+      border: 1px solid rgba(154, 115, 72, 0.28);
+      color: var(--wood);
+      font-size: 0.78rem;
+    }
+    .project-body p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .project-body .facts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .project-body .facts li {
+      position: relative;
+      padding-left: 14px;
+    }
+    .project-body .facts li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .block { padding: 28px; background: var(--surface); }
+    .block h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .block p,
+    .list li { color: var(--muted); }
+    .list {
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .list li {
+      position: relative;
+      padding-left: 18px;
+    }
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 8px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .step { padding: 22px; background: var(--surface); }
+    .step-num {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 4px;
+    }
+    .step strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .faq { display: grid; gap: 8px; }
+    .faq-item {
+      padding: 18px 20px;
+      overflow: hidden;
+    }
+    .faq-item strong {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .cta { padding: 24px 0 56px; }
+    .cta-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      padding: 32px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(63,107,85,0.08), transparent 45%),
+        var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .cta-box h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      font-weight: 600;
+    }
+    .cta-box p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 46ch;
+    }
+    .cta-box .field input,
+    .cta-box .field select,
+    .cta-box .field textarea {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .contacts {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color: var(--text);
+    }
+    .contact-line a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(63,107,85,0.45);
+    }
+
+    footer {
+      padding: 18px 0 34px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-stagger > .reveal:nth-child(1) { transition-delay: 0.04s; }
+    .reveal-stagger > .reveal:nth-child(2) { transition-delay: 0.1s; }
+    .reveal-stagger > .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .reveal-stagger > .reveal:nth-child(4) { transition-delay: 0.22s; }
+    .reveal-stagger > .reveal:nth-child(5) { transition-delay: 0.28s; }
+
+    .mobile-cta {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(245,246,243,0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      gap: 8px;
+    }
+    .mobile-cta .btn { flex: 1; min-height: 44px; }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .features,
+      .projects,
+      .split,
+      .steps,
+      .cta-box,
+      .proof-strip {
+        grid-template-columns: 1fr;
+      }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stats .stat:last-child { grid-column: 1 / -1; }
+      .hero-card { min-height: 460px; }
+      .mobile-cta { display: flex; }
+      body { padding-bottom: 76px; }
+      .gallery-nav { opacity: 1; }
+    }
+
+    @media (max-width: 640px) {
+      .section-head { flex-direction: column; align-items: start; }
+      .hero-card, .form-card, .block, .cta-box { padding: 20px; }
+      .stats { grid-template-columns: 1fr; }
+      .stats .stat:last-child { grid-column: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-bg__slide,
+      .hero-reveal,
+      .reveal {
+        animation: none !important;
+        transition: none !important;
+      }
+      .hero-reveal, .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .hero-bg__slide {
+        clip-path: none;
+        transform: none;
+      }
+      .hero-bg__slide.is-active { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <div class="hero-bg" aria-hidden="true" data-hero-bg data-dir="left">
+            <div class="hero-bg__slide is-active" style="background-image:url('assets/hero-works/slide-1.jpg')"></div>
+            <div class="hero-bg__slide" style="background-image:url('assets/hero-works/slide-2.jpg')"></div>
+            <div class="hero-bg__slide" style="background-image:url('assets/hero-works/slide-4.jpg')"></div>
+            <div class="hero-bg__slide" style="background-image:url('assets/hero-works/slide-5.jpg')"></div>
+            <div class="hero-bg__slide" style="background-image:url('assets/hero-works/slide-7.jpg')"></div>
+            <div class="hero-bg__slide" style="background-image:url('assets/hero-works/slide-9.jpg')"></div>
+            <div class="hero-bg__slide" style="background-image:url('assets/hero-works/slide-10.jpg')"></div>
+            <div class="hero-bg__slide" style="background-image:url('assets/hero-works/slide-11.jpg')"></div>
+            <div class="hero-bg__veil"></div>
+          </div>
+          <div class="hero-brand-title hero-reveal">
+            <span class="hero-brand-title__pro">ПРО</span>
+            <span class="hero-brand-title__dom">ДОМ</span>
+          </div>
+          <h1 class="hero-reveal">Каркасные дома под ключ</h1>
+          <p class="lead hero-reveal">
+            ПРО ДОМ проектирует и строит каркасные дома под ключ:
+            от маленьких домов под выкуп участка до просторных семейных коттеджей.
+            Берём на себя проект, фундамент, стены, кровлю, отделку, инженерию и благоустройство.
+          </p>
+          <div class="stats hero-reveal">
+            <div class="stat">
+              <strong>~65 дней</strong>
+              <span>средний срок строительства</span>
+            </div>
+            <div class="stat">
+              <strong>5+ лет</strong>
+              <span>опыт в каркасном домостроении</span>
+            </div>
+            <div class="stat">
+              <strong>СП 31-105-2002</strong>
+              <span>строим по стандартам</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" id="lead">
+          <h2>Рассчитайте стоимость дома</h2>
+          <p>Оставьте контакты — подберём проект под участок и бюджет, пришлём предварительный расчёт.</p>
+          <form id="leadForm">
+            <div class="field">
+              <label for="name">Имя</label>
+              <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required>
+            </div>
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <div class="field">
+              <label for="area">Площадь дома</label>
+              <select id="area" name="area">
+                <option>До 70 м²</option>
+                <option selected>70–120 м²</option>
+                <option>120–180 м²</option>
+                <option>180+ м²</option>
+                <option>Пока не определились</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="comment">Комментарий</label>
+              <textarea id="comment" name="comment" placeholder="Участок, сроки, пожелания по планировке"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%">Получить расчёт</button>
+            <div class="form-success" id="formSuccess">Заявка принята. Мы свяжемся с вами для расчёта.</div>
+          </form>
+          <div class="form-alt">
+            <a class="btn btn-secondary" href="tel:+79852131324" style="width:100%">Позвонить +7 (985) 213-13-24</a>
+            <a class="btn btn-secondary" href="https://t.me/prodomstroy" target="_blank" rel="noopener" style="width:100%">Написать в Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Почему выбирают ПРО ДОМ</h2>
+        </div>
+        <div class="features reveal-stagger">
+          <article class="feature reveal">
+            <strong>Под ключ</strong>
+            <p>Проект, фундамент, стены, кровля, отделка, инженерные сети и благоустройство — в одних руках.</p>
+          </article>
+          <article class="feature reveal">
+            <strong>Контроль качества</strong>
+            <p>Фотоотчёты с объекта и соблюдение технологий каркасного домостроения.</p>
+          </article>
+          <article class="feature reveal">
+            <strong>Стандарты СП 31-105-2002</strong>
+            <p>Строим по своду правил каркасного домостроения, а не «на глаз».</p>
+          </article>
+          <article class="feature reveal">
+            <strong>Помощь с участком</strong>
+            <p>Подскажем решение под бюджет и поможем подобрать участок в аренду или собственность.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof" id="proof">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Факты из практики</h2>
+        </div>
+        <div class="proof-strip reveal-stagger">
+          <article class="proof-card reveal">
+            <span class="proof-num">~65 дней</span>
+            <p>Средний срок строительства по данным компании. Точный срок зависит от проекта и участка.</p>
+          </article>
+          <article class="proof-card reveal">
+            <span class="proof-num">5+ лет</span>
+            <p>Опыт в каркасном домостроении: от компактных домов до семейных коттеджей.</p>
+          </article>
+          <article class="proof-card reveal">
+            <span class="proof-num">СП 31-105</span>
+            <p>Строим по своду правил каркасного домостроения, а не «на глаз».</p>
+          </article>
+          <article class="proof-card reveal">
+            <span class="proof-num">Под ключ</span>
+            <p>Проект, фундамент, стены, кровля, отделка, инженерия и благоустройство — в одних руках.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Наши работы</h2>
+        </div>
+        <div class="projects reveal-stagger">
+          <article class="project reveal">
+            <div class="project-media" data-gallery>
+              <div class="slides">
+                <img class="is-active" src="assets/projects/1/slide-1.jpg" alt="Дом 120 м² — фото 1">
+                <img src="assets/projects/1/slide-2.jpg" alt="Дом 120 м² — фото 2">
+                <img src="assets/projects/1/slide-3.jpg" alt="Дом 120 м² — фото 3">
+              </div>
+              <div class="gallery-nav">
+                <button class="gallery-btn" type="button" data-dir="-1" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn" type="button" data-dir="1" aria-label="Следующее фото">›</button>
+              </div>
+              <div class="gallery-dots" data-dots></div>
+              <div class="gallery-count" data-count>1 / 3</div>
+            </div>
+            <div class="project-body">
+              <h3>Под ключ 1</h3>
+              <div class="meta">
+                <span class="chip">120 м²</span>
+                <span class="chip">Под ключ</span>
+                <span class="chip">Тёплый контур плюс</span>
+              </div>
+              <p>Выполнен в комплектации «Под ключ». Внутренняя площадь 115 м² и крыльцо 5 м². Есть вариант с террасой 30 м² и без террасы.</p>
+              <ul class="facts">
+                <li>3 спальни</li>
+                <li>Большая кухня-гостиная, 13 м² + 27 м²</li>
+                <li>Котельная, санузел, тамбур, крыльцо</li>
+                <li>В комплектации: тёплые полы, ламинат, двери, натяжные потолки, имитация бруса, вентиляция, освещение, электрика, водоснабжение, котельная, канализация, покраска маслом Европа</li>
+              </ul>
+              <div class="project-price">5 000 000 ₽</div>
+            </div>
+          </article>
+          <article class="project reveal">
+            <div class="project-media" data-gallery>
+              <div class="slides">
+                <img class="is-active" src="assets/projects/2/slide-5.jpg" alt="Дом 120 м² 2020 — фото 1">
+                <img src="assets/projects/2/slide-1.jpg" alt="Дом 120 м² 2020 — фото 2">
+                <img src="assets/projects/2/slide-2.jpg" alt="Дом 120 м² 2020 — фото 3">
+                <img src="assets/projects/2/slide-3.jpg" alt="Дом 120 м² 2020 — фото 4">
+                <img src="assets/projects/2/slide-4.jpg" alt="Дом 120 м² 2020 — фото 5">
+              </div>
+              <div class="gallery-nav">
+                <button class="gallery-btn" type="button" data-dir="-1" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn" type="button" data-dir="1" aria-label="Следующее фото">›</button>
+              </div>
+              <div class="gallery-dots" data-dots></div>
+              <div class="gallery-count" data-count>1 / 5</div>
+            </div>
+            <div class="project-body">
+              <h3>Под ключ 2</h3>
+              <div class="meta">
+                <span class="chip">120 м²</span>
+                <span class="chip">2020 год</span>
+                <span class="chip">Тёплый контур плюс</span>
+              </div>
+              <p>Выполнен «Под ключ» в 2020 году. Внутренняя площадь 96 м² и терраса 24 м².</p>
+              <ul class="facts">
+                <li>3 спальни</li>
+                <li>1 санузел</li>
+                <li>Кухня-гостиная, тамбур</li>
+                <li>В комплектации: тёплые полы, ламинат, двери, натяжные потолки, имитация бруса, вентиляция, освещение, электрика, водоснабжение, котельная, канализация, покраска маслом Европа</li>
+              </ul>
+              <div class="project-price">4 800 000 ₽</div>
+            </div>
+          </article>
+          <article class="project reveal">
+            <div class="project-media" data-gallery>
+              <div class="slides">
+                <img class="is-active" src="assets/projects/3/slide-3.jpg" alt="Тёплый контур — фото 1">
+                <img src="assets/projects/3/slide-1.jpg" alt="Тёплый контур — фото 2">
+                <img src="assets/projects/3/slide-2.jpg" alt="Тёплый контур — фото 3">
+              </div>
+              <div class="gallery-nav">
+                <button class="gallery-btn" type="button" data-dir="-1" aria-label="Предыдущее фото">‹</button>
+                <button class="gallery-btn" type="button" data-dir="1" aria-label="Следующее фото">›</button>
+              </div>
+              <div class="gallery-dots" data-dots></div>
+              <div class="gallery-count" data-count>1 / 3</div>
+            </div>
+            <div class="project-body">
+              <h3>Под ключ 3 lite + базовый пакет тёплый контур</h3>
+              <div class="meta">
+                <span class="chip">Базовый пакет</span>
+                <span class="chip">Включено в стоимость</span>
+              </div>
+              <p>Базовый пакет строительства каркасного дома.</p>
+              <ul class="facts">
+                <li>Строганая доска камерной сушки 145×45</li>
+                <li>Ж/б фундамент на сваях, сетка от грызунов, антисептирование основания, обвязка пакетом досок</li>
+                <li>Утепление: пол 200 мм, потолок 200 мм, стены 150 мм</li>
+                <li>Кровля: металлочерепица, водосточная система, снегозадержатели</li>
+                <li>Наружная отделка — имитация бруса, окна ПВХ 70 мм, пароизоляция, диффузионная мембрана + вентзазор, деревянный цоколь</li>
+              </ul>
+              <div class="project-price">3 900 000 ₽</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container split reveal-stagger">
+        <article class="block reveal">
+          <h3>Что входит в строительство под ключ</h3>
+          <p>По описанию компании в ВК: берём на себя весь цикл, вам остаётся выбрать планировку и ждать ключи.</p>
+          <ul class="list">
+            <li>Проектирование и подбор решения под участок</li>
+            <li>Фундамент, каркас, стены и кровля</li>
+            <li>Отделка и инженерные сети</li>
+            <li>Благоустройство и подготовка объекта к сдаче</li>
+            <li>Гарантийные обязательства</li>
+          </ul>
+        </article>
+        <article class="block reveal">
+          <h3>Технологии, которые реально важны</h3>
+          <p>В проектах компании акцент на узлы, которые влияют на срок службы и комфорт дома.</p>
+          <ul class="list">
+            <li>Вентиляция с приточными клапанами и вытяжкой</li>
+            <li>Защита от грызунов сеткой по технологии</li>
+            <li>Контроль герметичности и пароизоляции</li>
+            <li>Утепление и правильные инженерные уклоны</li>
+            <li>Фото- и видеоконтроль этапов работ</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Как проходит строительство</h2>
+        </div>
+        <div class="steps reveal-stagger">
+          <article class="step reveal">
+            <div class="step-num">01</div>
+            <strong>Консультация</strong>
+            <p>Обсуждаем участок, бюджет, сроки и формат дома.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">02</div>
+            <strong>Подбор проекта</strong>
+            <p>Подбираем планировку или адаптируем решение под ваши задачи.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">03</div>
+            <strong>Смета и договор</strong>
+            <p>Фиксируем состав работ, сроки и этапы оплаты.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">04</div>
+            <strong>Строительство</strong>
+            <p>Возводим дом с контролем качества и отчётами с объекта.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">05</div>
+            <strong>Сдача</strong>
+            <p>Передаём готовый дом и сопровождаем на гарантии.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq reveal">
+          <article class="faq-item">
+            <strong>Где вы строите?</strong>
+            <p>ПРО ДОМ строит каркасные дома под ключ в Москве и Московской области.</p>
+          </article>
+          <article class="faq-item">
+            <strong>Сколько занимает строительство?</strong>
+            <p>По данным компании, средний срок строительства — около 65 дней. Точный срок зависит от проекта, комплектации и условий участка.</p>
+          </article>
+          <article class="faq-item">
+            <strong>Что значит «под ключ»?</strong>
+            <p>Берём на себя проект, фундамент, стены, кровлю, отделку, инженерные сети и благоустройство. Вам остаётся выбрать планировку и получить готовый дом.</p>
+          </article>
+          <article class="faq-item">
+            <strong>Можно ли начать с небольшого дома?</strong>
+            <p>Да. Компания работает и с компактными домами, в том числе в форматах, подходящих под выкуп участка из аренды, и с просторными семейными коттеджами.</p>
+          </article>
+          <article class="faq-item">
+            <strong>Как связаться?</strong>
+            <p>Телефон: +7 (985) 213-13-24. Telegram: t.me/prodomstroy. Группа ВКонтакте: vk.com/prodomstroyy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contacts">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <h2>Построим дом вашей мечты</h2>
+            <p>
+              Оставьте заявку или напишите в Telegram. Поможем с проектом, посмотрим участок
+              и подскажем оптимальное решение под ваш бюджет.
+            </p>
+            <div class="contacts">
+              <div class="contact-line">
+                <strong>Телефон:</strong>
+                <a href="tel:+79852131324">+7 (985) 213-13-24</a>
+              </div>
+              <div class="contact-line">
+                <strong>Telegram:</strong>
+                <a href="https://t.me/prodomstroy" target="_blank" rel="noopener">t.me/prodomstroy</a>
+              </div>
+              <div class="contact-line">
+                <strong>ВКонтакте:</strong>
+                <a href="https://vk.com/prodomstroyy" target="_blank" rel="noopener">vk.com/prodomstroyy</a>
+              </div>
+            </div>
+          </div>
+          <form id="contactForm">
+            <div class="field">
+              <label for="name2">Имя</label>
+              <input id="name2" name="name2" type="text" placeholder="Ваше имя" required>
+            </div>
+            <div class="field">
+              <label for="phone2">Телефон</label>
+              <input id="phone2" name="phone2" type="tel" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%">Оставить заявку</button>
+            <div class="form-success" id="formSuccess2">Заявка отправлена. Скоро свяжемся.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© ПРО ДОМ — каркасные дома под ключ в Московской области</div>
+    </div>
+  </footer>
+
+  <script>
+    function bindForm(formId, successId) {
+      const form = document.getElementById(formId);
+      const success = document.getElementById(successId);
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        success.style.display = "block";
+        form.reset();
+      });
+    }
+
+    bindForm("leadForm", "formSuccess");
+    bindForm("contactForm", "formSuccess2");
+
+    (function fitBrandPro() {
+      const root = document.querySelector(".hero-brand-title");
+      const pro = root && root.querySelector(".hero-brand-title__pro");
+      const dom = root && root.querySelector(".hero-brand-title__dom");
+      if (!pro || !dom) return;
+      function fit() {
+        pro.style.fontSize = "";
+        const target = dom.getBoundingClientRect().width;
+        let size = parseFloat(window.getComputedStyle(pro).fontSize);
+        for (let i = 0; i < 12; i += 1) {
+          const width = pro.getBoundingClientRect().width;
+          if (!width || Math.abs(width - target) < 0.5) break;
+          size *= target / width;
+          pro.style.fontSize = size + "px";
+        }
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fit);
+      } else {
+        fit();
+      }
+      window.addEventListener("resize", fit);
+    })();
+
+    (function heroBgCrossfade() {
+      const root = document.querySelector("[data-hero-bg]");
+      if (!root) return;
+      const slides = Array.from(root.querySelectorAll(".hero-bg__slide"));
+      if (slides.length < 2) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) return;
+      const dirs = ["left", "right", "up"];
+      let index = 0;
+
+      setInterval(() => {
+        slides[index].classList.remove("is-active");
+        index = (index + 1) % slides.length;
+        root.dataset.dir = dirs[index % dirs.length];
+        slides[index].classList.add("is-active");
+      }, 4368);
+    })();
+
+    (function scrollReveal() {
+      const nodes = Array.from(document.querySelectorAll(".reveal"));
+      if (!nodes.length) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        nodes.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
+      );
+      nodes.forEach((el) => io.observe(el));
+    })();
+
+    document.querySelectorAll("[data-gallery]").forEach((gallery) => {
+      const images = Array.from(gallery.querySelectorAll(".slides img"));
+      const dotsBox = gallery.querySelector("[data-dots]");
+      const countBox = gallery.querySelector("[data-count]");
+      let index = 0;
+      let wheelLock = false;
+
+      images.forEach((_, i) => {
+        const dot = document.createElement("span");
+        if (i === 0) dot.classList.add("is-active");
+        dotsBox.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsBox.children);
+
+      function show(next) {
+        index = (next + images.length) % images.length;
+        images.forEach((img, i) => img.classList.toggle("is-active", i === index));
+        dots.forEach((dot, i) => dot.classList.toggle("is-active", i === index));
+        countBox.textContent = (index + 1) + " / " + images.length;
+      }
+
+      gallery.querySelectorAll("[data-dir]").forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          show(index + Number(btn.dataset.dir));
+        });
+      });
+
+      gallery.addEventListener("click", (event) => {
+        if (event.target.closest(".gallery-btn")) return;
+        const rect = gallery.getBoundingClientRect();
+        const goNext = event.clientX > rect.left + rect.width / 2;
+        show(index + (goNext ? 1 : -1));
+      });
+
+      gallery.addEventListener(
+        "wheel",
+        (event) => {
+          event.preventDefault();
+          if (wheelLock) return;
+          wheelLock = true;
+          show(index + (event.deltaY > 0 || event.deltaX > 0 ? 1 : -1));
+          setTimeout(() => {
+            wheelLock = false;
+          }, 280);
+        },
+        { passive: false }
+      );
+    });
+  </script>
+</body>
+</html>
