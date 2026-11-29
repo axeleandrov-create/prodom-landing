@@ -393,6 +393,73 @@
       color: var(--ok);
       font-weight: 600;
     }
+    .hp-field {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .captcha-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(18, 20, 18, 0.48);
+      backdrop-filter: blur(4px);
+    }
+    .captcha-overlay.is-open { display: flex; }
+    .captcha-dialog {
+      width: min(100%, 380px);
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 48px rgba(18, 20, 18, 0.18);
+    }
+    .captcha-dialog h3 {
+      margin: 0 0 8px;
+      font-family: "Unbounded", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .captcha-dialog p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .captcha-question {
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+    .captcha-dialog .field { margin-bottom: 12px; }
+    .captcha-error {
+      display: none;
+      margin: 0 0 12px;
+      color: #8a3a2f;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .captcha-error.is-visible { display: block; }
+    .captcha-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .captcha-actions .btn { flex: 1; min-height: 44px; }
 
     section {
       padding: 52px 0;
@@ -868,6 +935,10 @@
           <h2>Рассчитайте стоимость дома</h2>
           <p>Оставьте контакты — подберём проект под участок и бюджет, пришлём предварительный расчёт.</p>
           <form id="leadForm">
+            <div class="hp-field" aria-hidden="true">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+            </div>
             <div class="field">
               <label for="name">Имя</label>
               <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required>
@@ -1171,6 +1242,10 @@
             </div>
           </div>
           <form id="contactForm">
+            <div class="hp-field" aria-hidden="true">
+              <label for="company2">Company</label>
+              <input id="company2" name="company" type="text" tabindex="-1" autocomplete="off">
+            </div>
             <div class="field">
               <label for="name2">Имя</label>
               <input id="name2" name="name2" type="text" placeholder="Ваше имя" required>
@@ -1192,6 +1267,23 @@
       <div>© ПРО ДОМ — каркасные дома под ключ в Москве и Московской области · <a href="tel:+79852131324">+7 (985) 213-13-24</a></div>
     </div>
   </footer>
+
+  <div class="captcha-overlay" id="captchaOverlay" hidden>
+    <div class="captcha-dialog" role="dialog" aria-modal="true" aria-labelledby="captchaTitle">
+      <h3 id="captchaTitle">Проверка</h3>
+      <p>Подтвердите, что вы не робот — решите пример:</p>
+      <div class="captcha-question" id="captchaQuestion">?</div>
+      <div class="field">
+        <label for="captchaAnswer">Ответ</label>
+        <input id="captchaAnswer" type="text" inputmode="numeric" autocomplete="off" placeholder="Введите число">
+      </div>
+      <div class="captcha-error" id="captchaError">Неверный ответ. Попробуйте ещё раз.</div>
+      <div class="captcha-actions">
+        <button class="btn btn-secondary" type="button" id="captchaCancel">Отмена</button>
+        <button class="btn btn-primary" type="button" id="captchaConfirm">Подтвердить</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const PRODOM = window.PRODOM_CONFIG || {};
@@ -1292,12 +1384,77 @@
       return { ok: true };
     }
 
+    const captchaOverlay = document.getElementById("captchaOverlay");
+    const captchaQuestion = document.getElementById("captchaQuestion");
+    const captchaAnswer = document.getElementById("captchaAnswer");
+    const captchaError = document.getElementById("captchaError");
+    const captchaCancel = document.getElementById("captchaCancel");
+    const captchaConfirm = document.getElementById("captchaConfirm");
+    let captchaExpected = null;
+    let captchaResolver = null;
+
+    function newCaptchaChallenge() {
+      const a = 2 + Math.floor(Math.random() * 8);
+      const b = 1 + Math.floor(Math.random() * 9);
+      captchaExpected = a + b;
+      captchaQuestion.textContent = a + " + " + b + " = ?";
+      captchaAnswer.value = "";
+      captchaError.classList.remove("is-visible");
+    }
+
+    function openCaptcha() {
+      return new Promise((resolve) => {
+        captchaResolver = resolve;
+        newCaptchaChallenge();
+        captchaOverlay.hidden = false;
+        captchaOverlay.classList.add("is-open");
+        setTimeout(() => captchaAnswer.focus(), 30);
+      });
+    }
+
+    function closeCaptcha(result) {
+      captchaOverlay.classList.remove("is-open");
+      captchaOverlay.hidden = true;
+      const resolve = captchaResolver;
+      captchaResolver = null;
+      captchaExpected = null;
+      if (resolve) resolve(result);
+    }
+
+    captchaCancel.addEventListener("click", () => closeCaptcha(false));
+    captchaOverlay.addEventListener("click", (event) => {
+      if (event.target === captchaOverlay) closeCaptcha(false);
+    });
+    captchaConfirm.addEventListener("click", () => {
+      const value = Number(String(captchaAnswer.value).trim().replace(",", "."));
+      if (!Number.isFinite(value) || value !== captchaExpected) {
+        captchaError.classList.add("is-visible");
+        newCaptchaChallenge();
+        captchaAnswer.focus();
+        return;
+      }
+      closeCaptcha(true);
+    });
+    captchaAnswer.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        captchaConfirm.click();
+      }
+      if (event.key === "Escape") closeCaptcha(false);
+    });
+
     function bindForm(formId, successId, mapFields) {
       const form = document.getElementById(formId);
       const success = document.getElementById(successId);
       if (!form) return;
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        const honeypot = form.querySelector('input[name="company"]');
+        if (honeypot && honeypot.value.trim()) return;
+
+        const passed = await openCaptcha();
+        if (!passed) return;
+
         const submitBtn = form.querySelector('button[type="submit"]');
         if (submitBtn) submitBtn.disabled = true;
         const payload = mapFields(new FormData(form));
