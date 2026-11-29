@@ -7,3 +7,5 @@ Thumbs.db
 _patch_landing.py
 .idea/
 .vscode/
+# Локальные секреты/ID (используйте config.example.js как шаблон)
+# config.js публикуем пустым шаблоном — токен бота только в Apps Script Properties

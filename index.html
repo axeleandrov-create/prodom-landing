@@ -3,14 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
   <title>ПРО ДОМ — каркасные дома под ключ в Московской области</title>
+  <meta name="description" content="ПРО ДОМ проектирует и строит каркасные дома под ключ в Москве и Московской области: фундамент, стены, кровля, отделка и инженерия. Средний срок — около 65 дней. Закажите обратный звонок.">
+  <meta name="keywords" content="каркасные дома под ключ, строительство каркасного дома, каркасный дом Московская область, дома под ключ МО, ПРО ДОМ">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#3f6b55">
+  <link rel="canonical" href="https://axeleandrov-create.github.io/prodom-landing/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ПРО ДОМ">
+  <meta property="og:url" content="https://axeleandrov-create.github.io/prodom-landing/">
+  <meta property="og:title" content="ПРО ДОМ — каркасные дома под ключ в Московской области">
+  <meta property="og:description" content="Каркасные дома под ключ в МО: проект, фундамент, стены, кровля, отделка и инженерия. Закажите обратный звонок.">
+  <meta property="og:image" content="https://axeleandrov-create.github.io/prodom-landing/assets/projects/1/cover.jpg">
+  <meta property="og:image:alt" content="Каркасный дом под ключ ПРО ДОМ">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ПРО ДОМ — каркасные дома под ключ в Московской области">
+  <meta name="twitter:description" content="Строим каркасные дома под ключ в Москве и Московской области. Закажите обратный звонок.">
+  <meta name="twitter:image" content="https://axeleandrov-create.github.io/prodom-landing/assets/projects/1/cover.jpg">
+
   <link rel="icon" href="assets/prodom-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "ПРО ДОМ",
+    "description": "Каркасные дома под ключ в Москве и Московской области",
+    "url": "https://axeleandrov-create.github.io/prodom-landing/",
+    "image": "https://axeleandrov-create.github.io/prodom-landing/assets/prodom-logo.jpg",
+    "telephone": "+7-985-213-13-24",
+    "email": "",
+    "priceRange": "₽₽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Московская область",
+      "addressCountry": "RU"
+    },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Москва" },
+      { "@type": "AdministrativeArea", "name": "Московская область" }
+    ],
+    "sameAs": [
+      "https://t.me/prodomstroy",
+      "https://vk.com/prodomstroyy"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+7-985-213-13-24",
+      "contactType": "sales",
+      "areaServed": "RU",
+      "availableLanguage": ["Russian"]
+    }
+  }
+  </script>
+  <script src="config.js"></script>
+  <script>
+    (function applyVerification() {
+      var cfg = window.PRODOM_CONFIG || {};
+      if (cfg.yandexVerification) {
+        var y = document.createElement("meta");
+        y.name = "yandex-verification";
+        y.content = String(cfg.yandexVerification);
+        document.head.appendChild(y);
+      }
+      if (cfg.googleVerification) {
+        var g = document.createElement("meta");
+        g.name = "google-site-verification";
+        g.content = String(cfg.googleVerification);
+        document.head.appendChild(g);
+      }
+    })();
+  </script>
   <style>
     :root {
       --bg: #f0f2ef;
@@ -826,8 +894,8 @@
             <div class="form-success" id="formSuccess">Заявка принята. Мы свяжемся с вами для расчёта.</div>
           </form>
           <div class="form-alt">
-            <a class="btn btn-secondary" href="tel:+79852131324" style="width:100%">Позвонить +7 (985) 213-13-24</a>
-            <a class="btn btn-secondary" href="https://t.me/prodomstroy" target="_blank" rel="noopener" style="width:100%">Написать в Telegram</a>
+            <a class="btn btn-secondary" href="tel:+79852131324" style="width:100%" data-track="phone">Позвонить +7 (985) 213-13-24</a>
+            <a class="btn btn-secondary" href="https://t.me/prodomstroy" target="_blank" rel="noopener" style="width:100%" data-track="telegram">Написать в Telegram</a>
           </div>
         </div>
       </div>
@@ -1090,15 +1158,15 @@
             <div class="contacts">
               <div class="contact-line">
                 <strong>Телефон:</strong>
-                <a href="tel:+79852131324">+7 (985) 213-13-24</a>
+                <a href="tel:+79852131324" data-track="phone">+7 (985) 213-13-24</a>
               </div>
               <div class="contact-line">
                 <strong>Telegram:</strong>
-                <a href="https://t.me/prodomstroy" target="_blank" rel="noopener">t.me/prodomstroy</a>
+                <a href="https://t.me/prodomstroy" target="_blank" rel="noopener" data-track="telegram">t.me/prodomstroy</a>
               </div>
               <div class="contact-line">
                 <strong>ВКонтакте:</strong>
-                <a href="https://vk.com/prodomstroyy" target="_blank" rel="noopener">vk.com/prodomstroyy</a>
+                <a href="https://vk.com/prodomstroyy" target="_blank" rel="noopener" data-track="vk">vk.com/prodomstroyy</a>
               </div>
             </div>
           </div>
@@ -1121,11 +1189,55 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© ПРО ДОМ — каркасные дома под ключ в Московской области</div>
+      <div>© ПРО ДОМ — каркасные дома под ключ в Москве и Московской области · <a href="tel:+79852131324">+7 (985) 213-13-24</a></div>
     </div>
   </footer>
 
   <script>
+    const PRODOM = window.PRODOM_CONFIG || {};
+
+    (function initMetrika() {
+      const id = String(PRODOM.metrikaId || "").replace(/\D/g, "");
+      if (!id) return;
+      (function (m, e, t, r, i, k, a) {
+        m[i] =
+          m[i] ||
+          function () {
+            (m[i].a = m[i].a || []).push(arguments);
+          };
+        m[i].l = 1 * new Date();
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) return;
+        }
+        (k = e.createElement(t)), (a = e.getElementsByTagName(t)[0]);
+        k.async = 1;
+        k.src = r;
+        a.parentNode.insertBefore(k, a);
+      })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+      ym(Number(id), "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+      });
+      window.__PRODOM_METRIKA_ID = Number(id);
+    })();
+
+    function trackGoal(name) {
+      const id = window.__PRODOM_METRIKA_ID;
+      if (!id || typeof ym !== "function") return;
+      ym(id, "reachGoal", name);
+    }
+
+    document.querySelectorAll("[data-track]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const kind = el.getAttribute("data-track");
+        if (kind === "phone") trackGoal("click_phone");
+        if (kind === "telegram") trackGoal("click_telegram");
+        if (kind === "vk") trackGoal("click_vk");
+      });
+    });
+
     function formatRuPhone(value) {
       let digits = String(value).replace(/\D/g, "");
       if (!digits) return "+7 (";
@@ -1163,18 +1275,70 @@
     bindPhoneMask(document.getElementById("phone"));
     bindPhoneMask(document.getElementById("phone2"));
 
-    function bindForm(formId, successId) {
+    async function sendLead(payload) {
+      const url = String(PRODOM.leadWebhookUrl || "").trim();
+      if (!url) {
+        console.warn("PRODOM: укажите leadWebhookUrl в config.js (см. ops/telegram-webhook.gs)");
+        return { ok: false, skipped: true };
+      }
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        mode: "cors",
+        redirect: "follow"
+      });
+      if (!response.ok) throw new Error("lead http " + response.status);
+      return { ok: true };
+    }
+
+    function bindForm(formId, successId, mapFields) {
       const form = document.getElementById(formId);
       const success = document.getElementById(successId);
-      form.addEventListener("submit", (event) => {
+      if (!form) return;
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        success.style.display = "block";
-        form.reset();
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        const payload = mapFields(new FormData(form));
+        try {
+          trackGoal(formId === "leadForm" ? "lead_callback" : "lead_contact");
+          await sendLead(payload);
+          success.style.display = "block";
+          success.textContent =
+            formId === "leadForm"
+              ? "Заявка принята. Мы перезвоним вам."
+              : "Заявка отправлена. Скоро свяжемся.";
+          form.reset();
+          form.querySelectorAll('input[type="tel"]').forEach((input) => {
+            input.value = "+7 (";
+          });
+        } catch (err) {
+          console.error(err);
+          success.style.display = "block";
+          success.textContent =
+            "Не удалось отправить заявку. Позвоните +7 (985) 213-13-24 или напишите в Telegram.";
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
       });
     }
 
-    bindForm("leadForm", "formSuccess");
-    bindForm("contactForm", "formSuccess2");
+    bindForm("leadForm", "formSuccess", (fd) => ({
+      source: "Заказать обратный звонок",
+      name: fd.get("name") || "",
+      phone: fd.get("phone") || "",
+      area: fd.get("area") || "",
+      comment: fd.get("comment") || ""
+    }));
+
+    bindForm("contactForm", "formSuccess2", (fd) => ({
+      source: "Оставить заявку",
+      name: fd.get("name2") || "",
+      phone: fd.get("phone2") || "",
+      area: "—",
+      comment: "—"
+    }));
 
     (function fitBrandPro() {
       const root = document.querySelector(".hero-brand-title");
