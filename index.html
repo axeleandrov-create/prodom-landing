@@ -409,6 +409,7 @@
       cursor: pointer;
       user-select: none;
       touch-action: pan-y;
+      -webkit-user-drag: none;
     }
     .project-media .slides { position: absolute; inset: 0; }
     .project-media .slides img {
@@ -1208,6 +1209,11 @@
       const countBox = gallery.querySelector("[data-count]");
       let index = 0;
       let wheelLock = false;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchActive = false;
+      let touchLocked = null;
+      let skipClick = false;
 
       images.forEach((_, i) => {
         const dot = document.createElement("span");
@@ -1232,11 +1238,69 @@
       });
 
       gallery.addEventListener("click", (event) => {
+        if (skipClick) {
+          skipClick = false;
+          return;
+        }
         if (event.target.closest(".gallery-btn")) return;
         const rect = gallery.getBoundingClientRect();
         const goNext = event.clientX > rect.left + rect.width / 2;
         show(index + (goNext ? 1 : -1));
       });
+
+      gallery.addEventListener(
+        "touchstart",
+        (event) => {
+          if (event.touches.length !== 1) return;
+          touchActive = true;
+          touchLocked = null;
+          touchStartX = event.touches[0].clientX;
+          touchStartY = event.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      gallery.addEventListener(
+        "touchmove",
+        (event) => {
+          if (!touchActive || event.touches.length !== 1) return;
+          const dx = event.touches[0].clientX - touchStartX;
+          const dy = event.touches[0].clientY - touchStartY;
+          if (touchLocked === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+            touchLocked = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+          }
+          if (touchLocked === "x") {
+            event.preventDefault();
+          }
+        },
+        { passive: false }
+      );
+
+      gallery.addEventListener(
+        "touchend",
+        (event) => {
+          if (!touchActive) return;
+          touchActive = false;
+          const touch = event.changedTouches[0];
+          const dx = touch.clientX - touchStartX;
+          const dy = touch.clientY - touchStartY;
+          const wasSwipe = touchLocked === "x" && Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy);
+          touchLocked = null;
+          if (!wasSwipe) return;
+          skipClick = true;
+          show(index + (dx < 0 ? 1 : -1));
+        },
+        { passive: true }
+      );
+
+      gallery.addEventListener(
+        "touchcancel",
+        () => {
+          touchActive = false;
+          touchLocked = null;
+        },
+        { passive: true }
+      );
 
       gallery.addEventListener(
         "wheel",
